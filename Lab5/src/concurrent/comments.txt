@@ -1,0 +1,10 @@
+Na versão serial verificamos que primeiramente não havia tamanho limitado do buffer e que, no primeiro momento, todos os itens eram produzidos e posteriormente
+todos eles eram consumidos. 
+Na nossa versão concorrente, implementamos de modo que um produtor para produzir um item, primeiramente verifica se há espaço no buffer, por meio do semaforo spaceEmpty,
+limitado ao tamanho de 50 itens, caso haja ele entra na região critica por meio do mutex e insere seu item no buffer. Já o consumidor, ele primeiramente verifica se há algum 
+item no buffer, por meio do semaforo spaceFull,  caso haja ele entra na região critica por meio do mutex e consome um item do buffer. Para evitar que uma thread do tipo 
+consumidor fique aguardando infinitamente algum item ser produzido implementamos que a thread main espere todas thread do tipo produtor terminarem de produzir, apos elas terminarem
+a thread main entra em um while true, verificando se o buffer esta vazio, quando ele for vazio ela encerra o sistema.
+Ao verificarmos o desempenho, temos que quando o numero de produtores, consumidores e de espera é baixo, percebemos que a performance das duas soluções são proximas, já quando 
+temos um numero maior de produtores, consumidores e de espera, a versão concorrente é superior. Isso porque, na solução concorrente varias threads esperam em pararelo, ja na serial a thread
+principal deve esperar para todos os itens, quando produzido e consumidos. 
